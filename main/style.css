@@ -1,6 +1,7 @@
 :root {
     --player-info-x: 30px;
     --player-points-container-x: 196px;
+    --avatar-x: 230px;
 }
 
 body {
@@ -111,7 +112,7 @@ body {
 /* Gameplay Screens */
 .gameplay {
     --x: 20px;
-    --width: calc(960px - var(--x) * 2);
+    --width: calc(920px - var(--x) * 2);
     --height: calc(var(--width) * 3 / 4); /* 4:3 aspect ratio */
 
     position: absolute;
@@ -127,4 +128,23 @@ body {
 
 .gameplay-right {
     right: var(--x);
+}
+
+/* Avatars */
+.avatar {
+    position: absolute;
+    background-image: url(https://a.ppy.sh/10916561);
+    background-size: cover;
+    background-position: center;
+    top: 896px;
+    width: 96px;
+    height: 135px;
+}
+
+.avatar-left {
+    left: var(--avatar-x);
+}
+
+.avatar-right {
+    right: var(--avatar-x);
 }
