@@ -1,5 +1,5 @@
 :root {
-    --player-name-x: 11px;
+    --player-info-x: 30px;
 }
 
 body {
@@ -22,9 +22,27 @@ body {
 }
 
 .player-name-left {
-    left: var(--player-name-x);
+    left: var(--player-info-x);
 }
 
 .player-name-right {
-    right: var(--player-name-x);
+    right: var(--player-info-x);
+}
+
+/* Player Seeds */
+.player-seed {
+    position: absolute;
+    top: 87px;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 500;
+}
+
+.player-seed-left {
+    left: var(--player-info-x);
+}
+
+.player-seed-right {
+    right: var(--player-info-x);
 }
