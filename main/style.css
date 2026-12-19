@@ -1,5 +1,6 @@
 :root {
     --player-info-x: 30px;
+    --player-points-container-x: 196px;
 }
 
 body {
@@ -45,4 +46,56 @@ body {
 
 .player-seed-right {
     right: var(--player-info-x);
+}
+
+/* Player Points Container */
+.player-points-container {
+    position: absolute;
+    top: 93px;
+    display: flex;
+    gap: 10px;
+}
+
+.player-points-container-left {
+    left: var(--player-points-container-x);
+}
+
+.player-points-container-right {
+    right: var(--player-points-container-x);
+    flex-direction: row-reverse;
+}
+
+/* Player Points */
+.player-point {
+    --dimension: 30px;
+
+    width: var(--dimension);
+    height: var(--dimension);
+    background-color: black;
+    border: 2.76px solid white;
+    transition: 500ms ease-in-out;
+}
+
+.player-point-full {
+    background-color: white;
+}
+
+/* Player Points Highlight */
+.player-point-highlight {
+    position: absolute;
+    top: 137px;
+    width: 302px;
+    height: 9px;
+}
+
+.player-point-highlight-left {
+    background-color: red;
+    left: var(--player-points-container-x);
+    box-shadow: 0 0 29px 2px rgba(255, 0, 0, 0.85);
+}
+
+.player-point-highlight-right {
+    background-color: rgb(39, 130, 255);
+    right: var(--player-points-container-x);
+    box-shadow: 0 0 29px 2px rgba(39, 130, 255, 0.85);
 }
