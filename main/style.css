@@ -1,3 +1,30 @@
+:root {
+    --player-name-x: 11px;
+}
+
+body {
+    background-color: black;
+}
+
 .overlay {
     background: url("static/background.png");
+}
+
+/* Player Names */
+.player-name {
+    position: absolute;
+    top: 2px;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 4rem;
+    letter-spacing: 0.3rem;
+    font-weight: 500;
+}
+
+.player-name-left {
+    left: var(--player-name-x);
+}
+
+.player-name-right {
+    right: var(--player-name-x);
 }
