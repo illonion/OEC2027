@@ -107,3 +107,24 @@ body {
     left: 50%;
     transform: translateX(-50%);
 }
+
+/* Gameplay Screens */
+.gameplay {
+    --x: 20px;
+    --width: calc(960px - var(--x) * 2);
+    --height: calc(var(--width) * 3 / 4); /* 4:3 aspect ratio */
+
+    position: absolute;
+    top: 169px;
+    width: var(--width);
+    height: var(--height);
+    background-color: #00FF00;
+}
+
+.gameplay-left {
+    left: var(--x);
+}
+
+.gameplay-right {
+    right: var(--x);
+}
