@@ -1,7 +1,8 @@
 :root {
     --player-info-x: 30px;
     --player-points-container-x: 196px;
-    --avatar-x: 230px;
+    --avatar-x: 228px;
+    --country-ranking-x: 345px;
 }
 
 body {
@@ -18,9 +19,9 @@ body {
     top: 2px;
     color: white;
     font-family: 'Inter', sans-serif;
+    font-weight: 500;
     font-size: 4rem;
     letter-spacing: 0.3rem;
-    font-weight: 500;
 }
 
 .player-name-left {
@@ -72,7 +73,6 @@ body {
 
     width: var(--dimension);
     height: var(--dimension);
-    background-color: black;
     border: 2.76px solid white;
     transition: 500ms ease-in-out;
 }
@@ -133,12 +133,13 @@ body {
 /* Avatars */
 .avatar {
     position: absolute;
-    background-image: url(https://a.ppy.sh/10916561);
+    background-image: url(https://a.ppy.sh/18441629);
     background-size: cover;
     background-position: center;
-    top: 896px;
+    top: 894px;
     width: 96px;
     height: 135px;
+    border: 2px solid white;
 }
 
 .avatar-left {
@@ -147,4 +148,25 @@ body {
 
 .avatar-right {
     right: var(--avatar-x);
+}
+
+/* Country Ranking */
+.country-ranking {
+    position: absolute;
+    top: 963.5px;
+    transform: translateY(-50%);
+    font-family: "Inter", sans-serif;
+    font-weight: 700;
+    color: white;
+    font-size: 52px;
+    height: 63px;
+    line-height: 63px;
+}
+
+.country-ranking-left {
+    left: var(--country-ranking-x);
+}
+
+.country-ranking-right {
+    right: var(--country-ranking-x);
 }
