@@ -1,8 +1,10 @@
 :root {
     --player-info-x: 30px;
     --player-points-container-x: 196px;
+    --camera-x: 0px;
     --avatar-x: 228px;
     --country-ranking-x: 345px;
+    --greenscreen-colour: #0F0;
 }
 
 body {
@@ -10,7 +12,7 @@ body {
 }
 
 .overlay {
-    background: url("static/background.png");
+    background: url("static/background.webp");
 }
 
 /* Player Names */
@@ -110,6 +112,16 @@ body {
 }
 
 /* Gameplay Screens */
+.gameplay-background {
+    position: absolute;
+    top: 166px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1885px;
+    height: 684px;
+    z-index: 1;
+}
+
 .gameplay {
     --x: 20px;
     --width: calc(920px - var(--x) * 2);
@@ -119,7 +131,8 @@ body {
     top: 169px;
     width: var(--width);
     height: var(--height);
-    background-color: #00FF00;
+    background-color: var(--greenscreen-colour);
+    z-index: 2;
 }
 
 .gameplay-left {
@@ -128,6 +141,24 @@ body {
 
 .gameplay-right {
     right: var(--x);
+}
+
+/* Cameras */
+.camera {
+    position: absolute;
+    top: 846px;
+    width: 240px;
+    height: 215px;
+    background-color: var(--greenscreen-colour);
+    border: 5.36px solid white;
+}
+
+.camera-left {
+    left: var(--camera-x);
+}
+
+.camera-right {
+    right: var(--camera-x);
 }
 
 /* Avatars */
