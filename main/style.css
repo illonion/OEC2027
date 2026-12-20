@@ -212,7 +212,6 @@ body {
     transform: translateX(-50%);
     width: 839px;
     height: 25px;
-    background-color: #1f1f1f;
     border: 4.68px solid white;
 }
 
@@ -253,4 +252,89 @@ body {
 
 .score-difference-number-right {
     right: var(--score-difference-number-x);
+}
+
+/* Now Playing Container */
+.now-playing-container {
+    position: absolute;
+    bottom: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 883px;
+    height: 138px;
+}
+
+/* Stats Container */
+.stats-container {
+    --stats-container-x: 13px;
+
+    position: absolute;
+    top: 8px;
+    font-size: 25px;
+    color: white;
+    font-weight: 700;
+    font-family: "Inter", sans-serif;
+    display: flex;
+    justify-content: space-between;
+    width: 266px;
+}
+
+.stats-container-top-left  {
+    left: var(--stats-container-x);
+}
+
+.stats-container-top-right {
+    right: var(--stats-container-x);
+}
+
+/* Now Playing Metadata */
+.now-playing-metadata {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: white;
+    font-weight: 700;
+    font-family: "Inter", sans-serif;
+    width: 280px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.now-playing-title {
+    font-size: 38px;
+    text-align: center;
+}
+
+.now-playing-version {
+    font-size: 25px;
+    text-align: center;
+}
+
+.now-playing-artist {
+    font-size: 21px;
+    text-align: center;
+    margin-top: -5px;
+}
+
+/* Now Playing Bottom Row */
+.now-playing-bottom-row {
+    --now-playing-bottom-row-x: 13px;
+
+    position: absolute;
+    bottom: 14px;
+    font-size: 22px;
+    color: white;
+    font-weight: 700;
+    font-family: "Inter", sans-serif;
+}
+
+.now-playing-mapped-by {
+    left: var(--now-playing-bottom-row-x)
+}
+
+.now-playing-length {
+    right: var(--now-playing-bottom-row-x);
 }
