@@ -4,7 +4,10 @@
     --camera-x: 0px;
     --avatar-x: 228px;
     --country-ranking-x: 345px;
+    --score-difference-bar-x: 50%;
     --greenscreen-colour: #0F0;
+    --team-colour-left: red;
+    --team-colour-right: #2782FF;
 }
 
 body {
@@ -92,13 +95,13 @@ body {
 }
 
 .player-point-highlight-left {
-    background-color: red;
+    background-color: var(--team-colour-left);
     left: var(--player-points-container-x);
     box-shadow: 0 0 29px 2px rgba(255, 0, 0, 0.85);
 }
 
 .player-point-highlight-right {
-    background-color: rgb(39, 130, 255);
+    background-color: var(--team-colour-right);
     right: var(--player-points-container-x);
     box-shadow: 0 0 29px 2px rgba(39, 130, 255, 0.85);
 }
@@ -200,4 +203,54 @@ body {
 
 .country-ranking-right {
     right: var(--country-ranking-x);
+}
+
+.score-difference-container {
+    position: absolute;
+    top: 900px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 839px;
+    height: 25px;
+    background-color: #1f1f1f;
+    border: 4.68px solid white;
+}
+
+/* Score difference bar*/
+.score-difference-bar {
+    position: absolute;
+    top: 0;
+    height: 100%;
+}
+
+.score-difference-bar-left {
+    right: var(--score-difference-bar-x);
+    background-color: var(--team-colour-left);
+    width: 50%;
+}
+
+.score-difference-bar-right {
+    left: var(--score-difference-bar-x);
+    background-color: var(--team-colour-right);
+}
+
+/* Score difference number */
+.score-difference-number {
+    --score-difference-number-x: calc(50% + 10px);
+
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: "Inter", sans-serif;
+    font-weight: 700;
+    color: white;
+    font-size: 20px;
+}
+
+.score-difference-number-left {
+    left: var(--score-difference-number-x);
+}
+
+.score-difference-number-right {
+    right: var(--score-difference-number-x);
 }
