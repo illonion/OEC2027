@@ -262,6 +262,28 @@ body {
     transform: translateX(-50%);
     width: 883px;
     height: 138px;
+    background: center / cover;
+    background-image: url("static/now-playing.png");
+}
+
+.now-playing-container-background {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 872px;
+    height: 119px;
+    background: center / cover;
+    background-image: url(https://assets.ppy.sh/beatmaps/39804/covers/cover.jpg);
+}
+
+.now-playing-container-background-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 50%);
 }
 
 /* Stats Container */
