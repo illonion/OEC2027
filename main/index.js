@@ -1,8 +1,11 @@
 import { initialiseOsuApi, getOsuApi } from "../_shared/core/apis.js"
 import { constants } from "../_shared/core/constants.js"
+import { loadBeatmaps, findBeatmap } from "../_shared/core/data.js"
+import { getModDetails, setLengthDisplay } from "../_shared/core/utils.js"
 import { createTosuWsSocket } from "../_shared/core/websocket.js"
 
 initialiseOsuApi()
+const allBeatmaps = loadBeatmaps()
 
 // Player Details 
 const playerNameLeftEl = document.getElementById("player-name-left")
@@ -23,7 +26,22 @@ const scoreDifferenceNumberRightEl = document.getElementById("score-difference-n
 let currentScoreLeft, currentScoreRight
 
 // Now playing Details
-let currentMappoolMap
+const nowPlayingContainerBackgroundEl = document.getElementById("now-playing-container-background")
+const nowPlayingTitleEl = document.getElementById("now-playing-title")
+const nowPlayingVersionEl = document.getElementById("now-playing-version")
+const nowPlayingArtistEl = document.getElementById("now-playing-artist")
+const nowPlayingMappedByEl = document.getElementById("now-playing-mapped-by")
+let currentMappoolMap, currentId, currentChecksum
+let updateStats = false
+let currentTime = 0
+
+// Now Playing Stats
+const nowPlayingCsEl = document.getElementById("now-playing-cs")
+const nowPlayingArEl = document.getElementById("now-playing-ar")
+const nowPlayingOdEl = document.getElementById("now-playing-od")
+const nowPlayingSrEl = document.getElementById("now-playing-sr")
+const nowPlayingBpmEl = document.getElementById("now-playing-bpm")
+const nowPlayingLenEl = document.getElementById("now-playing-len")
 
 // CountUp animations
 const countUpOptions = { useEasing: true, useGrouping: true, separator: ",", decimal: ".", suffix: "", prefix: "+" }
@@ -43,21 +61,28 @@ const animations = {
  * @param {element} countryRankingNumberEl - country ranking number element
  * @returns {number} - new playerId
  */
-async function setPlayerDetails(playerId, clientPlayerId, playerNameEl, clientPlayerName, playerSeedEl, avatarEl,  countryRankingNumberEl) {
-    if (playerId !== clientPlayerId) {
-        playerId = clientPlayerId
+function setPlayerDetails(playerId, clientPlayerId, playerNameEl, clientPlayerName, playerSeedEl, avatarEl, countryRankingNumberEl) {
+    if (!getOsuApi) return
+    if (playerId === clientPlayerId) return playerId
 
-        if (playerId !== 0) {
-            playerNameEl.textContent = clientPlayerName
-            playerSeedEl.textContent = `Seed ${getSeed(playerId)}`
-            avatarEl.style.backgroundImage = `url("https://a.ppy.sh/${playerId}")`
+    const hasPlayer = clientPlayerId !== 0
+    playerNameEl.textContent = hasPlayer ? clientPlayerName : ""
+    playerSeedEl.textContent = hasPlayer ? `Seed ${getSeed(clientPlayerId)}` : ""
+    avatarEl.style.backgroundImage = hasPlayer ? `url("https://a.ppy.sh/${clientPlayerId}")` : ""
+    countryRankingNumberEl.textContent = ""
+    countryRankingNumberEl.dataset.playerId = clientPlayerId
 
-            const playerApiResponse = await fetch(`https://osu.ppy.sh/api/get_user?k=${getOsuApi()}&u=${playerId}`)
-            const playerApiResponseJson = await playerApiResponse.json()
-            countryRankingNumberEl.textContent = playerApiResponseJson[0].pp_country_rank
-        }
+    if (hasPlayer) {
+        fetch(`https://osu.ppy.sh/api/get_user?k=${getOsuApi()}&u=${clientPlayerId}&type=id`)
+            .then(response => response.json())
+            .then(users => {
+                // Ignore a late response for a player who has since been replaced
+                if (countryRankingNumberEl.dataset.playerId !== String(clientPlayerId)) return
+                countryRankingNumberEl.textContent = users[0]?.pp_country_rank ?? ""
+            })
+            .catch(console.error)
     }
-    return playerId
+    return clientPlayerId   
 }
 
 /**
@@ -106,6 +131,91 @@ function updateScoreDifferenceNumber(left, right) {
     animations.scoreDifferenceNumberRight.update(scoreDifferenceNumber)
 }
 
+/**
+ * Update now playing
+ */
+function updateNowPlaying(beatmap, directPath) {
+    if ((currentId !== beatmap.id || currentChecksum !== beatmap.checksum) && allBeatmaps) {
+        currentId = beatmap.id
+        currentChecksum = beatmap.checksum
+        updateStats = false
+
+        const background = directPath?.beatmapBackground
+        const url = `${window.location.origin}/Songs/${background}`
+        nowPlayingContainerBackgroundEl.style.backgroundImage = `url("${encodeURI(url.replaceAll("\\", "/"))}")`
+
+        nowPlayingTitleEl.textContent = beatmap.title
+        nowPlayingVersionEl.textContent = beatmap.version
+        nowPlayingArtistEl.textContent = beatmap.artist
+        nowPlayingMappedByEl.textContent = `Mapped by ${beatmap.mapper}`
+
+        currentMappoolMap = findBeatmap(currentId)
+        if (!currentMappoolMap) {
+            currentTime = Date.now()
+            updateStats = true
+            return
+        }
+
+        const stats = getModDetails(
+            Number(currentMappoolMap.diff_size),
+            Number(currentMappoolMap.diff_approach),
+            Number(currentMappoolMap.diff_overall),
+            Number(currentMappoolMap.diff_drain),
+            Number(currentMappoolMap.bpm),
+            Number(currentMappoolMap.total_length),
+            currentMappoolMap.mod
+        )
+
+        renderStats({
+            cs: stats.cs,
+            ar: stats.ar,
+            hp: stats.hp,
+            od: stats.od,
+            sr: Number(currentMappoolMap.difficultyrating),
+            bpm: stats.bpm,
+            len: stats.len,
+        })
+    }
+}
+
+/**
+ * Writes beatmap stats to the stats panel
+ * @param {{cs: number, ar: number, hp: number, od: number, sr: number, bpm: number, len: number}} stats
+ * `len` is the map length in seconds
+ */
+function renderStats(stats) {
+    nowPlayingCsEl.textContent = stats.cs.toFixed(1)
+    nowPlayingArEl.textContent = stats.ar.toFixed(1)
+    nowPlayingOdEl.textContent = stats.od.toFixed(1)
+    console.log(stats.sr.toFixed(2))
+    nowPlayingSrEl.textContent = stats.sr.toFixed(2)
+    console.log(stats.bpm.toFixed(0))
+    nowPlayingBpmEl.textContent = stats.bpm.toFixed(0)
+    nowPlayingLenEl.textContent = setLengthDisplay(stats.len)
+}
+
+/**
+ * For maps outside the mappool, renders tosu's stats once TOSU_STATS_DELAY has passed
+ * Runs only once per beatmap change
+ * @param {Object} beatmapData - data.beatmap
+ */
+function updateTosuStats(beatmapData) {
+    if (!updateStats || Date.now() <= currentTime + constants.TOSU_STATS_DELAY) return
+    updateStats = false
+
+    const statsData = beatmapData.stats
+    renderStats({
+        cs: statsData.cs.converted,
+        ar: statsData.ar.converted,
+        hp: statsData.hp.converted,
+        od: statsData.od.converted,
+        sr: statsData.stars.total,
+        bpm: statsData.bpm.common,
+        len: Math.round((beatmapData.time.lastObject - beatmapData.time.firstObject) / 1000)
+    })
+}
+
+
 const socket = createTosuWsSocket()
 socket.onmessage = async event => {
     const data = JSON.parse(event.data)
@@ -128,6 +238,9 @@ socket.onmessage = async event => {
     updateScoreDifferenceBar(currentScoreLeft, currentScoreRight)
     updateScoreDifferenceNumber(currentScoreLeft, currentScoreRight)
 
+    // Update now playing
+    updateNowPlaying(data.beatmap, data.directPath)
+    updateTosuStats(data.beatmap)
 }
 
 function getSeed() {
