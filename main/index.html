@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="style.css">
 
     <script src="../_shared/deps/reconnecting-websocket.min.js"></script>
+    <script src="../_shared/deps/countUp.js"></script>
 </head>
 <body>
     <div class="overlay">
@@ -62,10 +63,10 @@
 
         <!-- Score Difference -->
         <div class="score-difference-container">
-            <div class="score-difference-bar score-difference-bar-left"></div>
-            <div class="score-difference-bar score-difference-bar-right"></div>
-            <div class="score-difference-number score-difference-number-left">+100,000</div>
-            <div class="score-difference-number score-difference-number-right">+100,000</div>
+            <div class="score-difference-bar score-difference-bar-left" id="score-difference-bar-left"></div>
+            <div class="score-difference-bar score-difference-bar-right" id="score-difference-bar-right"></div>
+            <div class="score-difference-number score-difference-number-left" id="score-difference-number-left">+100,000</div>
+            <div class="score-difference-number score-difference-number-right" id="score-difference-number-right">+100,000</div>
         </div>
 
         <!-- Now Playing -->
