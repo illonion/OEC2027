@@ -263,7 +263,7 @@ body {
     width: 883px;
     height: 138px;
     background: center / cover;
-    background-image: url("static/now-playing.png");
+    background-image: url("static/now-playing.webp");
 }
 
 .now-playing-container-background {
