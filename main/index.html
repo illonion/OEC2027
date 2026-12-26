@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gameplay</title>
+
+    <link rel="stylesheet" href="../_shared/css/common.css">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="../_shared/deps/reconnecting-websocket.min.js"></script>
+    <script src="../_shared/deps/countUp.js"></script>
+</head>
+<body>
+    <div class="overlay">
+        <!-- Player 1 -->
+        <div class="player-name player-name-left" id="player-name-left">Player 1</div>
+        <div class="player-seed player-seed-left" id="player-seed-left">Seed 1</div>
+        <div class="player-points-container player-points-container-left">
+            <div class="player-point player-point-empty"></div>
+            <div class="player-point player-point-empty"></div>
+            <div class="player-point player-point-empty"></div>
+            <div class="player-point player-point-empty"></div>
+            <div class="player-point player-point-empty"></div>
+            <div class="player-point player-point-empty"></div>
+            <div class="player-point player-point-empty"></div>
+        </div>
+        <div class="player-point-highlight player-point-highlight-left"></div>
+
+        <!-- Logo -->
+        <img class="logo" src="static/logo.webp" alt="Logo">
+
+        <!-- Player 2 -->
+        <div class="player-name player-name-right" id="player-name-right">Player 2</div>
+        <div class="player-seed player-seed-right" id="player-seed-right">Seed 2</div>
+        <div class="player-points-container player-points-container-right">
+            <div class="player-point player-point-empty"></div>
+            <div class="player-point player-point-empty"></div>
+            <div class="player-point player-point-empty"></div>
+            <div class="player-point player-point-empty"></div>
+            <div class="player-point player-point-empty"></div>
+            <div class="player-point player-point-empty"></div>
+            <div class="player-point player-point-empty"></div>
+        </div>
+        <div class="player-point-highlight player-point-highlight-right"></div>
+
+        <!-- Gameplay Scenes -->
+        <img class="gameplay-background" src="static/gameplay-background.webp" alt="Gameplay Background">
+        <div class="gameplay gameplay-left"></div>
+        <div class="gameplay gameplay-right"></div>
+
+        <!-- Cameras -->
+        <div class="camera camera-left"></div>
+        <div class="camera camera-right"></div>
+
+        <!-- Avatars -->
+        <div class="avatar avatar-left" id="avatar-left"></div>
+        <div class="avatar avatar-right" id="avatar-right"></div>
+
+        <!-- Country Ranking -->
+        <div class="country-ranking country-ranking-left">AE <span id="country-ranking-left-number">3</span></div>
+        <div class="country-ranking country-ranking-right">AE <span id="country-ranking-right-number">4</span></div>
+
+        <!-- Score Difference -->
+        <div class="score-difference-container">
+            <div class="score-difference-bar score-difference-bar-left" id="score-difference-bar-left"></div>
+            <div class="score-difference-bar score-difference-bar-right" id="score-difference-bar-right"></div>
+            <div class="score-difference-number score-difference-number-left" id="score-difference-number-left">+100,000</div>
+            <div class="score-difference-number score-difference-number-right" id="score-difference-number-right">+100,000</div>
+        </div>
+
+        <!-- Now Playing -->
+        <div class="now-playing-container">
+            <div class="now-playing-container-background" id="now-playing-container-background">
+                <div class="now-playing-container-background-overlay"></div>
+            </div>
+            <div class="stats-container stats-container-top-left">
+                <div class="stats-item-top-left">CS <span id="now-playing-cs">4</span></div>
+                <div class="stats-item-top-left">AR <span id="now-playing-ar">9</span></div>
+                <div class="stats-item-top-left">OD <span id="now-playing-od">9</span></div>
+            </div>
+            <div class="now-playing-metadata">
+                <div class="now-playing-title" id="now-playing-title">FREEDOM DIVE</div>
+                <div class="now-playing-version" id="now-playing-version">FOUR DIMENSIONS</div>
+                <div class="now-playing-artist" id="now-playing-artist">xi</div>
+            </div>
+            <div class="stats-container stats-container-top-right">
+                <div class="stats-item-top-right">SR <span id="now-playing-sr"></span></div>
+                <div class="stats-item-top-right">BPM <span id="now-playing-bpm"></span></div>
+            </div>
+            <div class="now-playing-bottom-row now-playing-mapped-by" id="now-playing-mapped-by">Mapped by Nagawaka-kanon</div>
+            <div class="now-playing-bottom-row now-playing-length">LENGTH <span id="now-playing-len">5:03</span></div>
+        </div>
+    </div>
+
+    <script src="index.js" type="module"></script>
+</body>
+</html>

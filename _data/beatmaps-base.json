@@ -1,0 +1,22 @@
+{
+    "roundName": "Group Stage",
+    "beatmaps": [
+        {"beatmap_id": 4330875, "mod": "NM", "order": 1, "isCustom": false, "isOriginal": false},
+        {"beatmap_id": 6072830, "mod": "NM", "order": 2, "isCustom": true, "isOriginal": false},
+        {"beatmap_id": 3037872, "mod": "NM", "order": 3, "isCustom": false, "isOriginal": false},
+        {"beatmap_id": 4176248, "mod": "NM", "order": 4, "isCustom": false, "isOriginal": false},
+        {"beatmap_id": 6072594, "mod": "NM", "order": 5, "isCustom": false, "isOriginal": false},
+        {"beatmap_id": 5610434, "mod": "HD", "order": 1, "isCustom": false, "isOriginal": false},
+        {"beatmap_id": 5562778, "mod": "HD", "order": 2, "isCustom": false, "isOriginal": false},
+        {"beatmap_id": 2957541, "mod": "HD", "order": 3, "isCustom": false, "isOriginal": false},
+        {"beatmap_id": 6072655, "mod": "HR", "order": 1, "isCustom": true, "isOriginal": true},
+        {"beatmap_id": 3795522, "mod": "HR", "order": 2, "isCustom": false, "isOriginal": false},
+        {"beatmap_id": 5645207, "mod": "HR", "order": 3, "isCustom": false, "isOriginal": false},
+        {"beatmap_id": 5475981, "mod": "DT", "order": 1, "isCustom": false, "isOriginal": false},
+        {"beatmap_id": 5555850, "mod": "DT", "order": 2, "isCustom": false, "isOriginal": false},
+        {"beatmap_id": 2603706, "mod": "DT", "order": 3, "isCustom": false, "isOriginal": false},
+        {"beatmap_id": 4812454, "mod": "FM", "order": 1, "isCustom": false, "isOriginal": false, "EZMultiplier": 1.6, "EZHDMultiplier": 2.1},
+        {"beatmap_id": 6072540, "mod": "FM", "order": 2, "isCustom": false, "isOriginal": false, "EZMultiplier": 1.5, "EZHDMultiplier": 1.8},
+        {"beatmap_id": 5628934, "mod": "TB", "order": 1, "isCustom": false, "isOriginal": false, "EZMultiplier": 2.4, "EZHDMultiplier": 2.4}
+    ]
+}

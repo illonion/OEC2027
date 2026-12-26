@@ -1,0 +1,363 @@
+:root {
+    --player-info-x: 30px;
+    --player-points-container-x: 196px;
+    --camera-x: 0px;
+    --avatar-x: 228px;
+    --country-ranking-x: 345px;
+    --score-difference-bar-x: 50%;
+    --greenscreen-colour: #0F0;
+    --team-colour-left: red;
+    --team-colour-right: #2782FF;
+}
+
+body {
+    background-color: black;
+}
+
+.overlay {
+    background: url("static/background.webp");
+}
+
+/* Player Names */
+.player-name {
+    position: absolute;
+    top: 2px;
+    color: white;
+    font-family: Inter, sans-serif;
+    font-weight: 500;
+    font-size: 4rem;
+    letter-spacing: 0.3rem;
+}
+
+.player-name-left {
+    left: var(--player-info-x);
+}
+
+.player-name-right {
+    right: var(--player-info-x);
+}
+
+/* Player Seeds */
+.player-seed {
+    position: absolute;
+    top: 87px;
+    color: white;
+    font-family: Inter, sans-serif;
+    font-size: 2.5rem;
+    font-weight: 500;
+}
+
+.player-seed-left {
+    left: var(--player-info-x);
+}
+
+.player-seed-right {
+    right: var(--player-info-x);
+}
+
+/* Player Points Container */
+.player-points-container {
+    position: absolute;
+    top: 93px;
+    display: flex;
+    gap: 10px;
+}
+
+.player-points-container-left {
+    left: var(--player-points-container-x);
+}
+
+.player-points-container-right {
+    right: var(--player-points-container-x);
+    flex-direction: row-reverse;
+}
+
+/* Player Points */
+.player-point {
+    --dimension: 30px;
+
+    width: var(--dimension);
+    height: var(--dimension);
+    border: 2.76px solid white;
+    transition: 500ms ease-in-out;
+}
+
+.player-point-full {
+    background-color: white;
+}
+
+/* Player Points Highlight */
+.player-point-highlight {
+    position: absolute;
+    top: 137px;
+    width: 298px;
+    height: 9px;
+}
+
+.player-point-highlight-left {
+    background-color: var(--team-colour-left);
+    left: var(--player-points-container-x);
+    box-shadow: 0 0 29px 2px rgb(255 0 0 / 85%);
+}
+
+.player-point-highlight-right {
+    background-color: var(--team-colour-right);
+    right: var(--player-points-container-x);
+    box-shadow: 0 0 29px 2px rgb(39 130 255 / 85%);
+}
+
+/* Logo */
+.logo {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Gameplay Screens */
+.gameplay-background {
+    position: absolute;
+    top: 166px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1885px;
+    height: 684px;
+    z-index: 1;
+}
+
+.gameplay {
+    --x: 20px;
+    --width: calc(920px - var(--x) * 2);
+    --height: calc(var(--width) * 3 / 4); /* 4:3 aspect ratio */
+
+    position: absolute;
+    top: 169px;
+    width: var(--width);
+    height: var(--height);
+    background-color: var(--greenscreen-colour);
+    z-index: 2;
+}
+
+.gameplay-left {
+    left: var(--x);
+}
+
+.gameplay-right {
+    right: var(--x);
+}
+
+/* Cameras */
+.camera {
+    position: absolute;
+    top: 846px;
+    width: 240px;
+    height: 215px;
+    background-color: var(--greenscreen-colour);
+    border: 5.36px solid white;
+}
+
+.camera-left {
+    left: var(--camera-x);
+}
+
+.camera-right {
+    right: var(--camera-x);
+}
+
+/* Avatars */
+.avatar {
+    position: absolute;
+    background-image: url("https://a.ppy.sh/18441629");
+    background-size: cover;
+    background-position: center;
+    top: 894px;
+    width: 96px;
+    height: 135px;
+    border: 2px solid white;
+}
+
+.avatar-left {
+    left: var(--avatar-x);
+}
+
+.avatar-right {
+    right: var(--avatar-x);
+}
+
+/* Country Ranking */
+.country-ranking {
+    position: absolute;
+    top: 963.5px;
+    transform: translateY(-50%);
+    font-family: Inter, sans-serif;
+    font-weight: 700;
+    color: white;
+    font-size: 52px;
+    height: 63px;
+    line-height: 63px;
+}
+
+.country-ranking-left {
+    left: var(--country-ranking-x);
+}
+
+.country-ranking-right {
+    right: var(--country-ranking-x);
+}
+
+.score-difference-container {
+    position: absolute;
+    top: 900px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 839px;
+    height: 25px;
+    border: 4.68px solid white;
+}
+
+/* Score difference bar */
+.score-difference-bar {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    transition: 500ms ease-in-out;
+}
+
+.score-difference-bar-left {
+    right: var(--score-difference-bar-x);
+    background-color: var(--team-colour-left);
+    width: 50%;
+}
+
+.score-difference-bar-right {
+    left: var(--score-difference-bar-x);
+    background-color: var(--team-colour-right);
+}
+
+/* Score difference number */
+.score-difference-number {
+    --score-difference-number-x: calc(50% + 10px);
+
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: Inter, sans-serif;
+    font-weight: 700;
+    color: white;
+    font-size: 20px;
+}
+
+.score-difference-number-left {
+    left: var(--score-difference-number-x);
+}
+
+.score-difference-number-right {
+    right: var(--score-difference-number-x);
+}
+
+/* Now Playing Container */
+.now-playing-container {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 883px;
+    height: 138px;
+    background: center / cover;
+    background-image: url("static/now-playing.webp");
+}
+
+.now-playing-container-background {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 872px;
+    height: 119px;
+    background: center / cover;
+    background-image: url("https://assets.ppy.sh/beatmaps/39804/covers/cover.jpg");
+}
+
+.now-playing-container-background-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgb(0 0 0 / 50%);
+}
+
+/* Stats Container */
+.stats-container {
+    --stats-container-x: 13px;
+
+    position: absolute;
+    top: 8px;
+    font-size: 25px;
+    color: white;
+    font-weight: 700;
+    font-family: Inter, sans-serif;
+    display: flex;
+    justify-content: space-between;
+    width: 266px;
+}
+
+.stats-container-top-left  {
+    left: var(--stats-container-x);
+}
+
+.stats-container-top-right {
+    right: var(--stats-container-x);
+}
+
+/* Now Playing Metadata */
+.now-playing-metadata {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: white;
+    font-weight: 700;
+    font-family: Inter, sans-serif;
+    width: 280px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.now-playing-title {
+    font-size: 38px;
+    text-align: center;
+}
+
+.now-playing-version {
+    font-size: 25px;
+    text-align: center;
+}
+
+.now-playing-artist {
+    font-size: 21px;
+    text-align: center;
+    margin-top: -5px;
+}
+
+/* Now Playing Bottom Row */
+.now-playing-bottom-row {
+    --now-playing-bottom-row-x: 13px;
+
+    position: absolute;
+    bottom: 14px;
+    font-size: 22px;
+    color: white;
+    font-weight: 700;
+    font-family: Inter, sans-serif;
+}
+
+.now-playing-mapped-by {
+    left: var(--now-playing-bottom-row-x)
+}
+
+.now-playing-length {
+    right: var(--now-playing-bottom-row-x);
+}
